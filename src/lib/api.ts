@@ -38,8 +38,6 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | undefined>
 }
 
 export function getAllCategories(): Category[] {
-  const allCategories = blogPostsData.flatMap(post => post.categories);
-  const uniqueCategories = Array.from(new Set(allCategories));
   // Dynamically get all unique categories from the posts
   return Array.from(new Set(blogPostsData.flatMap(post => post.categories)));
 }
