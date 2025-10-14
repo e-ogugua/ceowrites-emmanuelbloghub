@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Mail, Twitter, Github, Linkedin, MapPin, Code, Lightbulb, Users, BookOpen, Award, TrendingUp, Heart, Globe, Briefcase, Star, Calendar, CheckCircle } from 'lucide-react';
-import { authorImage } from '@/lib/post-images';
+import { Mail, Twitter, Github, Linkedin, Code, Lightbulb, Users, Award, TrendingUp, Heart, Globe, Briefcase, Star, Calendar } from 'lucide-react';
 
 export const metadata = {
   title: 'About Emmanuel Ogugua | Full-Stack Developer & Tech Leader',
@@ -200,8 +199,8 @@ export default function AboutPage() {
 
             <div className="space-y-6 text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
               <p>
-                Hello! I'm Emmanuel Ogugua, a passionate full-stack developer and tech entrepreneur based in Enugu, Nigeria.
-                With over 8 years of experience in the tech industry, I've had the privilege of working on diverse projects that solve real-world problems and create lasting impact.
+                Hello! I&apos;m Emmanuel Ogugua, a passionate full-stack developer and tech entrepreneur based in Enugu, Nigeria.
+                With over 8 years of experience in the tech industry, I&apos;ve had the privilege of working on diverse projects that solve real-world problems and create lasting impact.
               </p>
               <p>
                 My journey in technology began with a curiosity about how things work, which evolved into a deep passion for building
@@ -385,10 +384,10 @@ export default function AboutPage() {
         <div className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-3xl p-12">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
-              Let's Connect
+              Let&apos;s Connect
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              I'm always open to discussing new opportunities, collaborations, or just having a conversation about technology and faith.
+              I&apos;m always open to discussing new opportunities, collaborations, or just having a conversation about technology and faith.
             </p>
           </div>
 
