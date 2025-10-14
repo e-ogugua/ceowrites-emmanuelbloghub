@@ -204,9 +204,9 @@ export default function ContactPage() {
                   </div>
                   <div className="ml-4">
                     <h3 className="text-lg font-medium text-gray-900 dark:text-white">Email</h3>
-                    <p className="text-gray-600 dark:text-gray-300">e.ogugua.dev@gmail.com</p>
+                    <p className="text-gray-600 dark:text-gray-300">emmachuka@gmail.com</p>
                     <a 
-                      href="mailto:e.ogugua.dev@gmail.com" 
+                      href="mailto:emmachuka@gmail.com" 
                       className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 text-sm font-medium mt-1 inline-block"
                     >
                       Send me an email
@@ -266,7 +266,7 @@ export default function ContactPage() {
                         <Twitter className="h-6 w-6" />
                       </a>
                       <a 
-                        href="https://linkedin.com/in/emmanuelogugua" 
+                        href="https://www.linkedin.com/in/emmanuelogugua" 
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-500 transition-colors"

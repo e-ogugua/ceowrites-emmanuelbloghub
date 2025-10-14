@@ -44,7 +44,7 @@ export default function AboutPage() {
               <a href="https://github.com/e-ogugua" target="_blank" rel="noopener noreferrer" className="text-indigo-100 hover:text-white" aria-label="GitHub">
                 <Github className="h-6 w-6" />
               </a>
-              <a href="https://linkedin.com/in/emmanuelogugua" target="_blank" rel="noopener noreferrer" className="text-indigo-100 hover:text-white" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/emmanuelogugua" target="_blank" rel="noopener noreferrer" className="text-indigo-100 hover:text-white" aria-label="LinkedIn">
                 <Linkedin className="h-6 w-6" />
               </a>
             </div>

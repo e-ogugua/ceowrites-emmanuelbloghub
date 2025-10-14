@@ -35,7 +35,7 @@ export function Footer() {
                 <FaGithub className="h-5 w-5" />
               </a>
               <a 
-                href="https://linkedin.com/in/emmanuelogugua" 
+                href="https://www.linkedin.com/in/emmanuelogugua" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-blue-600 transition-colors"
@@ -92,10 +92,10 @@ export function Footer() {
               <li className="flex items-start">
                 <FaEnvelope className="h-4 w-4 text-indigo-600 dark:text-indigo-400 mt-1 mr-2 flex-shrink-0" />
                 <a 
-                  href="mailto:e.ogugua.dev@gmail.com" 
+                  href="mailto:emmachuka@gmail.com" 
                   className="text-gray-600 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-400 text-sm transition-colors"
                 >
-                  e.ogugua.dev@gmail.com
+                  emmachuka@gmail.com
                 </a>
               </li>
               <li className="flex items-start">

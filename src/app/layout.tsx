@@ -1,3 +1,4 @@
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
     title: 'CEO Writes - Emmanuel Blog Hub',
     description: 'Thoughts and insights on business, technology, faith, and personal growth',
     images: ['/og-image.jpg'],
-    creator: '@emmanuelogugua',
+    creator: '@emmachuka',
   },
   robots: {
     index: true,
@@ -77,12 +78,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/logo.svg', sizes: 'any', type: 'image/svg+xml' },
+      { url: '/favicon.svg', sizes: '32x32', type: 'image/svg+xml' },
     ],
     apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: '/logo.svg', sizes: '180x180', type: 'image/svg+xml' },
     ],
   },
   manifest: '/site.webmanifest',
@@ -136,9 +136,11 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Header />
-          <main className="flex-1 pt-16">
-            {children}
-          </main>
+          <ErrorBoundary>
+            <main className="flex-1 pt-16">
+              {children}
+            </main>
+          </ErrorBoundary>
           <Footer />
         </ThemeProvider>
       </body>

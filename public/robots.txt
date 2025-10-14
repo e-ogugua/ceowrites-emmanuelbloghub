@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://ceowrites.com/sitemap.xml
+
+# Disallow common sensitive paths
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+
+# Allow crawling of blog content
+Allow: /blog/
+Allow: /about
+Allow: /contact
+
+# Crawl-delay (optional, in seconds)
+Crawl-delay: 1
