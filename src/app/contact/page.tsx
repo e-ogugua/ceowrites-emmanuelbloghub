@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { Mail, MapPin, Phone, Send, Twitter, Linkedin, Github, Clock, CheckCircle, MessageCircle, Users, Lightbulb, ArrowRight, Star, Quote } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Mail, MapPin, Phone, Send, Twitter, Linkedin, Github, Clock, CheckCircle, MessageCircle, Users, Lightbulb, ArrowRight } from 'lucide-react';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -50,11 +50,21 @@ export default function ContactPage() {
     subject: '',
     message: '',
     company: '',
-    projectType: ''
+    projectType: '',
+    inquiryType: ''
   });
 
   const [status, setStatus] = useState<FormStatus>('idle');
   const [submitMessage, setSubmitMessage] = useState('');
+
+  useEffect(() => {
+    // Get inquiry type from URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    const inquiry = urlParams.get('inquiry');
+    if (inquiry) {
+      setFormData(prev => ({ ...prev, inquiryType: inquiry }));
+    }
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -113,14 +123,15 @@ export default function ContactPage() {
               <MessageCircle className="h-8 w-8 text-blue-600 dark:text-blue-400" />
             </div>
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-              Let's Build Something
+              Let&apos;s Build Something
               <span className="block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 Amazing Together
               </span>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
               Ready to turn your ideas into reality? Whether you need a stunning website,
-              a powerful web application, or expert consultation, I'm here to help bring your vision to life.
+              a powerful web application, or expert consultation, 
+              I&apos;m here to help bring your vision to life.
             </p>
             <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
               <div className="flex items-center">
@@ -151,7 +162,7 @@ export default function ContactPage() {
                   Send me a message
                 </h2>
                 <p className="text-gray-600 dark:text-gray-300">
-                  Fill out the form below and I'll get back to you as soon as possible.
+                  Fill out the form below and I&apos;ll get back to you as soon as possible.
                 </p>
               </div>
 

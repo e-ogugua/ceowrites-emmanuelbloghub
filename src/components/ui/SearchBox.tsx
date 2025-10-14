@@ -31,7 +31,7 @@ function SearchResults({ query, results, isVisible, onClose }: SearchResultsProp
       {results.length > 0 ? (
         <div className="p-4">
           <div className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-            Found {results.length} result{results.length !== 1 ? 's' : ''} for "{query}"
+            Found {results.length} result{results.length !== 1 ? 's' : ''} for &quot;{query}&quot;
           </div>
           <div className="space-y-3">
             {results.slice(0, 5).map((post) => (
@@ -82,7 +82,7 @@ function SearchResults({ query, results, isVisible, onClose }: SearchResultsProp
       ) : (
         <div className="p-8 text-center">
           <div className="text-gray-500 dark:text-gray-400 mb-2">
-            No results found for "{query}"
+            No results found for &quot;{query}&quot;
           </div>
           <div className="text-sm text-gray-400 dark:text-gray-500">
             Try adjusting your search terms or browse our{' '}
@@ -100,7 +100,6 @@ export function SearchBox() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Post[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -109,19 +108,14 @@ export function SearchBox() {
     let mounted = true;
 
     const loadPosts = async () => {
-      setIsLoading(true);
       try {
         const posts = await getAllPosts();
         if (mounted) {
           // Store posts in a way that can be searched
-          (window as any).__searchPosts = posts;
+          (window as unknown as { __searchPosts?: Post[] }).__searchPosts = posts;
         }
       } catch (error) {
         console.error('Failed to load posts for search:', error);
-      } finally {
-        if (mounted) {
-          setIsLoading(false);
-        }
       }
     };
 
@@ -139,7 +133,7 @@ export function SearchBox() {
       return;
     }
 
-    const posts = (window as any).__searchPosts || [];
+    const posts = (window as unknown as { __searchPosts?: Post[] }).__searchPosts || [];
     const filtered = posts.filter((post: Post) => {
       const searchTerm = searchQuery.toLowerCase();
       return (

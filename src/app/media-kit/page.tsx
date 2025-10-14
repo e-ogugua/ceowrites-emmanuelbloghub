@@ -1,102 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { Download, TrendingUp, Users, Eye, DollarSign, Calendar, Mail, Phone, MapPin } from 'lucide-react';
-import Image from 'next/image';
+import { TrendingUp, Users, Eye, DollarSign, Calendar, Mail, Phone, MapPin } from 'lucide-react';
 
 export default function MediaKitPage() {
-  const [downloadStatus, setDownloadStatus] = useState<'idle' | 'downloading' | 'success'>('idle');
-
-  const handleDownload = async () => {
-    setDownloadStatus('downloading');
-
-    // Simulate download delay
-    setTimeout(() => {
-      setDownloadStatus('success');
-
-      // Create and download media kit
-      const mediaKitContent = generateMediaKitContent();
-      const blob = new Blob([mediaKitContent], { type: 'application/pdf' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'ceo-writes-media-kit-2025.pdf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      setTimeout(() => setDownloadStatus('idle'), 2000);
-    }, 1500);
-  };
-
-  const generateMediaKitContent = () => {
-    return `
-# CEO Writes Media Kit 2025
-
-## Audience Overview
-- **Monthly Visitors**: 50,000+
-- **Newsletter Subscribers**: 10,000+
-- **Social Media Followers**: 15,000+
-- **Primary Demographics**: Business professionals, entrepreneurs, tech enthusiasts aged 25-45
-
-## Content Categories
-1. **Business Strategy** (35%)
-2. **Technology Trends** (25%)
-3. **African Innovation** (20%)
-4. **Leadership & Personal Growth** (15%)
-5. **Industry News** (5%)
-
-## Advertising Opportunities
-
-### Newsletter Sponsorship
-- **Weekly Newsletter**: 10,000+ subscribers
-- **Open Rate**: 45%
-- **Click Rate**: 15%
-- **Pricing**: $500/week
-
-### Sponsored Content
-- **Blog Posts**: Featured articles with backlinks
-- **Monthly Reach**: 50,000+ readers
-- **Pricing**: $800/post
-
-### Banner Advertising
-- **Sidebar Ads**: 300x250px banners
-- **Header/Footer Ads**: Available positions
-- **Monthly Impressions**: 100,000+
-- **Pricing**: Starting at $300/month
-
-### Speaking Engagements
-- **Keynote Speeches**: Business strategy & technology
-- **Workshops**: Digital transformation & entrepreneurship
-- **Pricing**: Starting at $2,500
-
-## Partnership Opportunities
-- **Affiliate Marketing**: 20-30% commission
-- **Strategic Partnerships**: Revenue sharing models
-- **Content Collaborations**: Guest posts & co-marketing
-
-## Contact Information
-**Email**: emmachuka@gmail.com
-**Phone**: +234 806 450 8595
-**Location**: Enugu, Nigeria
-
-## Demographics
-- **Gender**: 60% Male, 40% Female
-- **Age**: 25-34 (45%), 35-44 (35%), 45+ (20%)
-- **Location**: Nigeria (70%), Other African countries (20%), International (10%)
-- **Interests**: Technology, Business, Entrepreneurship, African Innovation
-
-## Success Metrics
-- **Average Session Duration**: 4:30 minutes
-- **Bounce Rate**: 35%
-- **Return Visitor Rate**: 65%
-- **Social Shares**: 2,000+ per month
-
-For advertising inquiries, please contact us at emmachuka@gmail.com
-    `;
-  };
-
   const stats = [
     { icon: Users, label: 'Monthly Visitors', value: '50,000+', color: 'text-blue-600' },
     { icon: Eye, label: 'Newsletter Subscribers', value: '10,000+', color: 'text-green-600' },
@@ -148,31 +54,11 @@ For advertising inquiries, please contact us at emmachuka@gmail.com
             Partner with CEO Writes to reach engaged business professionals and entrepreneurs across Africa and beyond
           </p>
           <button
-            onClick={handleDownload}
-            disabled={downloadStatus === 'downloading'}
-            className={`inline-flex items-center px-8 py-4 bg-white text-blue-600 font-semibold rounded-xl shadow-lg hover:bg-gray-50 transition-all duration-200 transform hover:scale-105 ${
-              downloadStatus === 'downloading' ? 'opacity-70 cursor-not-allowed' : ''
-            }`}
+            onClick={() => window.location.href = '/contact?inquiry=media-kit'}
+            className="inline-flex items-center px-8 py-4 bg-white text-blue-600 font-semibold rounded-xl shadow-lg hover:bg-gray-50 transition-all duration-200 transform hover:scale-105"
           >
-            {downloadStatus === 'downloading' ? (
-              <>
-                <svg className="animate-spin -ml-1 mr-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Downloading...
-              </>
-            ) : downloadStatus === 'success' ? (
-              <>
-                <Download className="h-5 w-5 mr-2" />
-                Downloaded!
-              </>
-            ) : (
-              <>
-                <Download className="h-5 w-5 mr-2" />
-                Download Media Kit
-              </>
-            )}
+            <Mail className="h-5 w-5 mr-2" />
+            Contact Us for Media Kit
           </button>
         </div>
       </section>
@@ -224,7 +110,7 @@ For advertising inquiries, please contact us at emmachuka@gmail.com
                     <span className="font-semibold text-purple-600">{opportunity.engagement}</span>
                   </div>
                 </div>
-                <button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200">
+                <button onClick={() => window.location.href = '/contact?inquiry=advertising'} className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200">
                   Inquire Now
                 </button>
               </div>
@@ -240,7 +126,7 @@ For advertising inquiries, please contact us at emmachuka@gmail.com
                 Partnership Opportunities
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                We're always open to strategic partnerships that benefit our audience and create mutual value
+                We&apos;re always open to strategic partnerships that benefit our audience and create mutual value
               </p>
             </div>
 

@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Calendar, Clock, ArrowLeft, User, Share2, Twitter, Linkedin, Facebook } from 'lucide-react';
+import { Calendar, Clock, ArrowLeft, User, Twitter, Linkedin, Facebook } from 'lucide-react';
 import { getPostBySlug, getRelatedPosts } from '@/lib/api';
 import { authorImage, postImages, defaultImage } from '@/lib/post-images';
 import { markdownToHtml } from '@/lib/markdown';
@@ -48,7 +48,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   });
   const shareUrl = `https://ceowrites-emmanuel-blog-hub.vercel.app/blog/${post.slug}`;
   const shareTitle = post.title;
-  const shareDescription = post.excerpt;
 
   const structuredData = {
     "@context": "https://schema.org",
