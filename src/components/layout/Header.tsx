@@ -6,7 +6,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import { logoImage } from '@/lib/post-images';
+import { SearchBox } from '@/components/ui/SearchBox';
 
 const navigation = [
   { name: 'Home', href: '/' },
@@ -103,6 +103,7 @@ export function Header() {
 
         {/* Desktop actions */}
         <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-4">
+          <SearchBox />
           <Link
             href="/blog"
             className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:bg-blue-700 dark:hover:bg-blue-600 transition-all duration-200 hover:scale-105"

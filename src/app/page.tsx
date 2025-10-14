@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, PenSquare, Users, Lightbulb, TrendingUp, Mail } from 'lucide-react';
 import { getFeaturedPosts } from '@/lib/api';
 import { postImages, defaultImage } from '@/lib/post-images';
+import { NewsletterForm } from '@/components/ui/NewsletterForm';
 
 export default async function Home() {
   const featuredPosts = await getFeaturedPosts(3);
@@ -199,36 +200,9 @@ export default async function Home() {
       </section>
 
       {/* Newsletter CTA */}
-      <section className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 md:p-16 text-center text-white">
-        <div className="max-w-3xl mx-auto">
-          <Mail className="w-12 h-12 mx-auto mb-6 opacity-90" />
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Stay Ahead of the Curve
-          </h2>
-          <p className="text-xl mb-8 text-blue-100 leading-relaxed">
-            Get weekly insights delivered to your inbox. Join 10,000+ professionals who rely on CEO Writes for strategic advantage.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your email address"
-              className="flex-1 px-6 py-4 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white"
-              required
-            />
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center rounded-xl bg-white px-8 py-4 text-lg font-semibold text-blue-600 shadow-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600 transition-all duration-200"
-            >
-              Subscribe
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </button>
-          </div>
-
-          <p className="text-sm text-blue-100 mt-4">
-            No spam. Unsubscribe anytime. Join thousands of satisfied readers.
-          </p>
+      <section className="py-16">
+        <div className="max-w-4xl mx-auto">
+          <NewsletterForm variant="hero" className="shadow-2xl" />
         </div>
       </section>
     </div>
