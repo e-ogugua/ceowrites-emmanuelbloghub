@@ -85,12 +85,33 @@ export function NewsletterForm({ variant = 'hero', className = '' }: NewsletterF
         <Mail className={`w-8 h-8 mx-auto mb-4 ${variant === 'hero' ? 'text-white/90' : 'text-blue-600 dark:text-blue-400'}`} />
 
         <h3 className={`text-xl font-bold mb-2 ${variant === 'hero' ? 'text-white' : 'text-gray-900 dark:text-white'}`}>
-          Stay Updated
+          Stay Updated & Unlock Premium Content
         </h3>
 
-        <p className={`text-sm mb-6 ${variant === 'hero' ? 'text-white/90' : 'text-gray-600 dark:text-gray-300'}`}>
-          Get weekly insights on business strategy, technology trends, and leadership delivered to your inbox.
+        <p className={`text-sm mb-4 ${variant === 'hero' ? 'text-white/90' : 'text-gray-600 dark:text-gray-300'}`}>
+          Get weekly insights on business strategy, technology trends, and leadership. Plus exclusive access to premium content and early notifications.
         </p>
+
+        <div className={`mb-4 p-3 rounded-lg ${variant === 'hero' ? 'bg-white/10' : 'bg-blue-50 dark:bg-blue-900/20'}`}>
+          <div className="flex items-center text-sm">
+            <CheckCircle className={`w-4 h-4 mr-2 ${variant === 'hero' ? 'text-white' : 'text-green-600'}`} />
+            <span className={variant === 'hero' ? 'text-white/90' : 'text-gray-700 dark:text-gray-300'}>
+              Weekly newsletter with exclusive insights
+            </span>
+          </div>
+          <div className="flex items-center text-sm mt-1">
+            <CheckCircle className={`w-4 h-4 mr-2 ${variant === 'hero' ? 'text-white' : 'text-green-600'}`} />
+            <span className={variant === 'hero' ? 'text-white/90' : 'text-gray-700 dark:text-gray-300'}>
+              Premium content & early access to new articles
+            </span>
+          </div>
+          <div className="flex items-center text-sm mt-1">
+            <CheckCircle className={`w-4 h-4 mr-2 ${variant === 'hero' ? 'text-white' : 'text-green-600'}`} />
+            <span className={variant === 'hero' ? 'text-white/90' : 'text-gray-700 dark:text-gray-300'}>
+              Event invitations & networking opportunities
+            </span>
+          </div>
+        </div>
 
         <form onSubmit={handleSubmit} className="max-w-sm mx-auto">
           <div className="space-y-4">
@@ -160,6 +181,9 @@ export function NewsletterForm({ variant = 'hero', className = '' }: NewsletterF
 
         <p className={`text-xs mt-4 ${variant === 'hero' ? 'text-white/80' : 'text-gray-500 dark:text-gray-400'}`}>
           No spam. Unsubscribe anytime. Join 10,000+ professionals.
+          <span className={`block mt-1 ${variant === 'hero' ? 'text-white/60' : 'text-gray-400 dark:text-gray-500'}`}>
+            📢 Interested in sponsoring our newsletter? <a href="/contact?inquiry=newsletter" className={`underline hover:no-underline ${variant === 'hero' ? 'text-white/80 hover:text-white' : 'text-blue-600 hover:text-blue-800'}`}>Contact us</a>
+          </span>
         </p>
       </div>
     </div>

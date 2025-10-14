@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Calendar, Clock, ArrowLeft, User, Share2, Twitter, Linkedin, Facebook } from 'lucide-react';
 import { getPostBySlug, getRelatedPosts } from '@/lib/api';
 import { authorImage, postImages, defaultImage } from '@/lib/post-images';
+import { markdownToHtml } from '@/lib/markdown';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -45,6 +46,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     month: 'long',
     day: 'numeric',
   });
+  const shareUrl = `https://ceowrites-emmanuel-blog-hub.vercel.app/blog/${post.slug}`;
+  const shareTitle = post.title;
+  const shareDescription = post.excerpt;
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -54,27 +58,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     "author": {
       "@type": "Person",
       "name": "Emmanuel Ogugua",
-      "url": "https://ceowrites.com/about"
+      "url": "https://ceowrites-emmanuel-blog-hub.vercel.app/about"
     },
     "publisher": {
       "@type": "Organization",
       "name": "CEO Writes",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://ceowrites.com/logo.svg"
+        "url": "https://ceowrites-emmanuel-blog-hub.vercel.app/logo.svg"
       }
     },
     "datePublished": post.date,
     "dateModified": post.date,
     "image": postImages[post.slug]?.image || defaultImage.image,
-    "url": `https://ceowrites.com/blog/${post.slug}`,
+    "url": `https://ceowrites-emmanuel-blog-hub.vercel.app/blog/${post.slug}`,
     "keywords": post.categories.join(", "),
     "articleSection": post.categories[0],
     "wordCount": post.content.split(' ').length,
     "timeRequired": `PT${post.readingTime.replace(' min read', '')}M`,
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://ceowrites.com/blog/${post.slug}`
+      "@id": `https://ceowrites-emmanuel-blog-hub.vercel.app/blog/${post.slug}`
     }
   };
 
@@ -169,15 +173,33 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {/* Social Share */}
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-gray-700 dark:text-gray-300 mr-2">Share:</span>
-              <button className="p-2 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors">
+              <a
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(shareUrl)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors"
+                aria-label="Share on Twitter"
+              >
                 <Twitter className="h-4 w-4" />
-              </button>
-              <button className="p-2 text-gray-600 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-500 transition-colors">
+              </a>
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 text-gray-600 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-500 transition-colors"
+                aria-label="Share on LinkedIn"
+              >
                 <Linkedin className="h-4 w-4" />
-              </button>
-              <button className="p-2 text-gray-600 hover:text-blue-800 dark:text-gray-400 dark:hover:text-blue-600 transition-colors">
+              </a>
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 text-gray-600 hover:text-blue-800 dark:text-gray-400 dark:hover:text-blue-600 transition-colors"
+                aria-label="Share on Facebook"
+              >
                 <Facebook className="h-4 w-4" />
-              </button>
+              </a>
             </div>
           </div>
         </header>
@@ -198,7 +220,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         {/* Article Content */}
         <article className="max-w-4xl mx-auto">
           <div className="prose prose-lg dark:prose-invert prose-headings:font-bold prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-strong:text-gray-900 dark:prose-strong:text-white prose-code:text-pink-600 dark:prose-code:text-pink-400 prose-pre:bg-gray-900 dark:prose-pre:bg-gray-800 max-w-none">
-            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+            <div dangerouslySetInnerHTML={{ __html: await markdownToHtml(post.content) }} />
           </div>
 
           {/* Article Footer */}
@@ -209,15 +231,33 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Share this article:</span>
-                <button className="p-2 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors">
+                <a
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors"
+                  aria-label="Share on Twitter"
+                >
                   <Twitter className="h-4 w-4" />
-                </button>
-                <button className="p-2 text-gray-600 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-500 transition-colors">
+                </a>
+                <a
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 text-gray-600 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-500 transition-colors"
+                  aria-label="Share on LinkedIn"
+                >
                   <Linkedin className="h-4 w-4" />
-                </button>
-                <button className="p-2 text-gray-600 hover:text-blue-800 dark:text-gray-400 dark:hover:text-blue-600 transition-colors">
+                </a>
+                <a
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 text-gray-600 hover:text-blue-800 dark:text-gray-400 dark:hover:text-blue-600 transition-colors"
+                  aria-label="Share on Facebook"
+                >
                   <Facebook className="h-4 w-4" />
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -238,8 +278,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 >
                   <div className="relative overflow-hidden">
                     <Image
-                      src={relatedPost.image}
-                      alt={relatedPost.imageAlt}
+                      src={postImages[relatedPost.slug]?.image || defaultImage.image}
+                      alt={postImages[relatedPost.slug]?.alt || defaultImage.alt}
                       width={400}
                       height={225}
                       className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
