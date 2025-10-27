@@ -7,6 +7,8 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { cn } from '@/lib/utils';
 
+// Developed by CEO – Chukwuka Emmanuel Ogugua for EmmanuelOS
+
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',

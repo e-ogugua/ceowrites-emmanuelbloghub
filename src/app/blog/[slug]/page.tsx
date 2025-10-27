@@ -5,7 +5,19 @@ import Link from 'next/link';
 import { Calendar, Clock, ArrowLeft, User, Twitter, Linkedin, Facebook } from 'lucide-react';
 import { getPostBySlug, getRelatedPosts } from '@/lib/api';
 import { authorImage, postImages, defaultImage } from '@/lib/post-images';
-import { markdownToHtml } from '@/lib/markdown';
+import dynamic from 'next/dynamic';
+
+// Lazy load BlogPostContent to reduce initial bundle cost
+const BlogPostContent = dynamic(() => import('@/components/blog/BlogPostContent'), {
+  loading: () => <div className="animate-pulse bg-gray-200 dark:bg-gray-700 h-96 rounded-lg"></div>
+});
+
+// Lazy load related posts section to reduce initial bundle cost
+const RelatedPosts = dynamic(() => import('@/components/blog/RelatedPosts'), {
+  loading: () => null
+});
+
+// Developed by CEO – Chukwuka Emmanuel Ogugua for EmmanuelOS
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -218,109 +230,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {/* Article Content */}
         <article className="max-w-4xl mx-auto">
-          <div className="prose prose-lg dark:prose-invert prose-headings:font-bold prose-headings:text-gray-900 dark:prose-headings:text-white prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-strong:text-gray-900 dark:prose-strong:text-white prose-code:text-pink-600 dark:prose-code:text-pink-400 prose-pre:bg-gray-900 dark:prose-pre:bg-gray-800 max-w-none">
-            <div dangerouslySetInnerHTML={{ __html: await markdownToHtml(post.content) }} />
-          </div>
-
-          {/* Article Footer */}
-          <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700">
-            <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-500 dark:text-gray-400">
-                Published on {formattedDate}
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Share this article:</span>
-                <a
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(shareUrl)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors"
-                  aria-label="Share on Twitter"
-                >
-                  <Twitter className="h-4 w-4" />
-                </a>
-                <a
-                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 text-gray-600 hover:text-blue-700 dark:text-gray-400 dark:hover:text-blue-500 transition-colors"
-                  aria-label="Share on LinkedIn"
-                >
-                  <Linkedin className="h-4 w-4" />
-                </a>
-                <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 text-gray-600 hover:text-blue-800 dark:text-gray-400 dark:hover:text-blue-600 transition-colors"
-                  aria-label="Share on Facebook"
-                >
-                  <Facebook className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-          </div>
+          <BlogPostContent
+            content={post.content}
+            title={shareTitle}
+            shareUrl={shareUrl}
+          />
         </article>
 
         {/* Related Posts */}
-        {relatedPosts.length > 0 && (
-          <section className="max-w-6xl mx-auto mt-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-              You might also like
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {relatedPosts.map((relatedPost) => (
-                <Link
-                  key={relatedPost.slug}
-                  href={`/blog/${relatedPost.slug}`}
-                  className="group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2"
-                >
-                  <div className="relative overflow-hidden">
-                    <Image
-                      src={postImages[relatedPost.slug]?.image || defaultImage.image}
-                      alt={postImages[relatedPost.slug]?.alt || defaultImage.alt}
-                      width={400}
-                      height={225}
-                      className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  </div>
-
-                  <div className="p-6">
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {relatedPost.categories.map((category) => (
-                        <span
-                          key={category}
-                          className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
-                        >
-                          {category}
-                        </span>
-                      ))}
-                    </div>
-
-                    <h3 className="text-xl font-bold mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
-                      {relatedPost.title}
-                    </h3>
-
-                    <p className="text-gray-600 dark:text-gray-300 mb-3 line-clamp-2">
-                      {relatedPost.excerpt}
-                    </p>
-
-                    <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
-                      <time dateTime={relatedPost.date}>
-                        {new Date(relatedPost.date).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'short',
-                          day: 'numeric',
-                        })}
-                      </time>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        <RelatedPosts posts={relatedPosts} />
       </div>
     </div>
   );

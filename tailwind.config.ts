@@ -77,10 +77,16 @@ const config: Config = {
           from: { opacity: '0', transform: 'translateY(20px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        // Optimized scale animation for 60fps performance
         'scale-in': {
           '0%': { transform: 'scale(0.95)' },
           '50%': { transform: 'scale(1.02)' },
           '100%': { transform: 'scale(1)' },
+        },
+        // Optimized hover animations
+        'hover-lift': {
+          '0%': { transform: 'translateY(0)' },
+          '100%': { transform: 'translateY(-4px)' },
         },
       },
       animation: {
@@ -89,6 +95,8 @@ const config: Config = {
         'fade-in': 'fadeIn 0.3s ease-in-out',
         'slide-up': 'slideUp 0.3s ease-out',
         'scale-in': 'scaleIn 0.2s ease-in-out',
+        // GPU-accelerated hover animations
+        'hover-lift': 'hover-lift 0.2s ease-out',
       },
       typography: {
         DEFAULT: {

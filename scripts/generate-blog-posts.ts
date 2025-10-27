@@ -1,8 +1,9 @@
 import { writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join } from 'path';
-import { v4 as uuidv4 } from 'uuid';
 import { format } from 'date-fns';
 import readingTime from 'reading-time';
+
+// Developed by CEO – Chukwuka Emmanuel Ogugua for EmmanuelOS
 
 type Category = 'Business' | 'Faith' | 'Technology' | 'Personal Growth' | 'General';
 
