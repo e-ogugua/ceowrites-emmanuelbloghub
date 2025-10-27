@@ -42,7 +42,7 @@ async function optimizeImage(filename) {
     const optimizedSize = fs.statSync(outputPath).size / 1024;
     const savings = ((originalSize - optimizedSize) / originalSize * 100).toFixed(2);
     
-    console.log(`✅ Optimized ${filename}: ${originalSize.toFixed(2)}KB → ${optimizedSize.toFixed(2)}KB (${savings}% saved)`);
+    console.log(`Optimized ${filename}: ${originalSize.toFixed(2)}KB → ${optimizedSize.toFixed(2)}KB (${savings}% saved)`);
     
     return {
       original: filename,
@@ -50,7 +50,7 @@ async function optimizeImage(filename) {
       path: `/optimized-images/${outputFilename}`
     };
   } catch (error) {
-    console.error(`❌ Error processing ${filename}:`, error.message);
+    console.error(`Error processing ${filename}:`, error.message);
     return null;
   }
 }
