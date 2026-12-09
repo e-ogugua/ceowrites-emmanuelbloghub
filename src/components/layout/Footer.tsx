@@ -127,18 +127,6 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center md:justify-end">
             <Link
-              href="/privacy"
-              className="inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-            >
-              Terms of Service
-            </Link>
-            <Link
               href="/contact"
               className="inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm text-gray-500 hover:text-indigo-600 dark:text-gray-400 dark:hover:text-indigo-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
             >
