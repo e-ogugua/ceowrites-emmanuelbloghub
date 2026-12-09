@@ -322,7 +322,7 @@ export default function ContactPage() {
                     <p className="text-gray-600 dark:text-gray-300 mb-2">emmachuka@gmail.com</p>
                     <a
                       href="mailto:emmachuka@gmail.com"
-                      className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 font-medium transition-colors"
+                      className="inline-flex items-center py-3 -my-3 text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 font-medium transition-colors"
                     >
                       Send email →
                     </a>
@@ -338,7 +338,7 @@ export default function ContactPage() {
                     <p className="text-gray-600 dark:text-gray-300 mb-2">+234 806 450 8595</p>
                     <a
                       href="tel:+2348064508595"
-                      className="inline-flex items-center text-green-600 dark:text-green-400 hover:text-green-500 dark:hover:text-green-300 font-medium transition-colors"
+                      className="inline-flex items-center py-3 -my-3 text-green-600 dark:text-green-400 hover:text-green-500 dark:hover:text-green-300 font-medium transition-colors"
                     >
                       Call now →
                     </a>
@@ -356,7 +356,7 @@ export default function ContactPage() {
                       href="https://www.google.com/maps/place/Enugu"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center text-purple-600 dark:text-purple-400 hover:text-purple-500 dark:hover:text-purple-300 font-medium transition-colors"
+                      className="inline-flex items-center py-3 -my-3 text-purple-600 dark:text-purple-400 hover:text-purple-500 dark:hover:text-purple-300 font-medium transition-colors"
                     >
                       View map →
                     </a>
