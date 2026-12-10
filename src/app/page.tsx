@@ -51,21 +51,6 @@ export default async function Home() {
             </Link>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">50+</div>
-              <div className="text-gray-600 dark:text-gray-300">Articles Published</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">5K+</div>
-              <div className="text-gray-600 dark:text-gray-300">Monthly Readers</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2">5</div>
-              <div className="text-gray-600 dark:text-gray-300">Years Experience</div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -240,67 +225,15 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Testimonials & Social Proof */}
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-gray-900 dark:text-white">
-              What Readers Say
-            </h2>
-            <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Professional insights on business strategy, technology, and leadership.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                name: 'Sarah Johnson',
-                role: 'Startup Founder',
-                content: 'Practical insights on African tech ecosystem development. Articles provide clear analysis of market trends and business strategy.',
-                rating: 5
-              },
-              {
-                name: 'Michael Chen',
-                role: 'Tech Entrepreneur',
-                content: 'Technical content covers real implementation challenges. Good balance of theory and practical application for business leaders.',
-                rating: 5
-              },
-              {
-                name: 'Grace Okafor',
-                role: 'Business Consultant',
-                content: 'Content addresses relevant topics for African business context. Articles show deep understanding of local market dynamics.',
-                rating: 5
-              }
-            ].map((testimonial, index) => (
-              <div key={index} className="group p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-                <div className="flex items-center mb-6">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                  ))}
-                </div>
-                <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed italic">
-                  &quot;{testimonial.content}&quot;
-                </p>
-                <div>
-                  <p className="font-semibold text-gray-900 dark:text-white">{testimonial.name}</p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">{testimonial.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Services & Monetization Opportunities */}
       <section className="py-20 bg-gray-50 dark:bg-gray-900/50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-gray-900 dark:text-white">
-              Professional Services & Opportunities
+              Services
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Beyond insights, I offer strategic consulting, speaking engagements, and partnership opportunities to help your business grow.
+              Besides writing, I take on a few kinds of work. Message me and I will send a quote.
             </p>
           </div>
 
@@ -311,9 +244,9 @@ export default async function Home() {
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Business Consulting</h3>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
-                Strategic business consulting, digital transformation, and startup advisory services tailored to your needs.
+                Business advice and planning for small businesses and startups.
               </p>
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-2">Starting at $150/hour</div>
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-2">Message me for a quote</div>
               <Link href="/contact?inquiry=consulting" className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-lg px-2 py-1 transition-colors">
                 Book Consultation →
               </Link>
@@ -327,7 +260,7 @@ export default async function Home() {
               <p className="text-gray-600 dark:text-gray-300 mb-6">
                 Keynote speeches, workshops, and panel discussions on business strategy, technology, and leadership.
               </p>
-              <div className="text-2xl font-bold text-green-600 dark:text-green-400 mb-2">Starting at $2,500</div>
+              <div className="text-2xl font-bold text-green-600 dark:text-green-400 mb-2">Message me for a quote</div>
               <Link href="/contact?inquiry=speaking" className="inline-flex items-center text-green-600 dark:text-green-400 hover:text-green-800 dark:hover:text-green-300 font-semibold focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 rounded-lg px-2 py-1 transition-colors">
                 Book Speaking →
               </Link>
@@ -341,9 +274,9 @@ export default async function Home() {
               <p className="text-gray-600 dark:text-gray-300 mb-6">
                 Partner with us through sponsored content, newsletter sponsorships, and strategic advertising opportunities.
               </p>
-              <div className="text-2xl font-bold text-purple-600 dark:text-purple-400 mb-2">Custom Packages</div>
-              <Link href="/media-kit" className="inline-flex items-center text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 rounded-lg px-2 py-1 transition-colors">
-                View Media Kit →
+              <div className="text-2xl font-bold text-purple-600 dark:text-purple-400 mb-2">Message me for a quote</div>
+              <Link href="/contact?inquiry=partnership" className="inline-flex items-center text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 rounded-lg px-2 py-1 transition-colors">
+                Get in touch →
               </Link>
             </div>
 
@@ -355,7 +288,7 @@ export default async function Home() {
               <p className="text-gray-600 dark:text-gray-300 mb-6">
                 Strategic partnerships, affiliate marketing, and co-marketing opportunities for mutual growth.
               </p>
-              <div className="text-2xl font-bold text-orange-600 dark:text-orange-400 mb-2">Revenue Sharing</div>
+              <div className="text-2xl font-bold text-orange-600 dark:text-orange-400 mb-2">Message me for a quote</div>
               <Link href="/contact?inquiry=partnership" className="inline-flex items-center text-orange-600 dark:text-orange-400 hover:text-orange-800 dark:hover:text-orange-300 font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 rounded-lg px-2 py-1 transition-colors">
                 Explore Partnerships →
               </Link>
@@ -370,8 +303,8 @@ export default async function Home() {
                 Exclusive guides, templates, and in-depth resources for serious business professionals.
               </p>
               <div className="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-2">Coming Soon</div>
-              <Link href="/newsletter" className="inline-flex items-center text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded-lg px-2 py-1 transition-colors">
-                Join Waitlist →
+              <Link href="/contact?inquiry=newsletter" className="inline-flex items-center text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded-lg px-2 py-1 transition-colors">
+                Ask to be notified →
               </Link>
             </div>
 
@@ -381,9 +314,9 @@ export default async function Home() {
               </div>
               <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Custom Projects</h3>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
-                Custom web applications, e-commerce platforms, and business automation solutions.
+                Websites, web apps and online shops built for your business.
               </p>
-              <div className="text-2xl font-bold text-yellow-600 dark:text-yellow-400 mb-2">Project-Based</div>
+              <div className="text-2xl font-bold text-yellow-600 dark:text-yellow-400 mb-2">Message me for a quote</div>
               <Link href="/contact?inquiry=project" className="inline-flex items-center text-yellow-600 dark:text-yellow-400 hover:text-yellow-800 dark:hover:text-yellow-300 font-semibold focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 rounded-lg px-2 py-1 transition-colors">
                 Start Project →
               </Link>

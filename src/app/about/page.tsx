@@ -1,49 +1,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Mail, Twitter, Github, Linkedin, Code, Lightbulb, Users, Award, TrendingUp, Heart, Globe, Briefcase, Star, Calendar } from 'lucide-react';
+import { Mail, Twitter, Github, Linkedin, Code, Lightbulb, Users, Heart } from 'lucide-react';
 
 export const metadata = {
   title: 'About Emmanuel Ogugua | Full-Stack Developer & Tech Leader',
-  description: 'Learn more about Emmanuel Ogugua - Full-stack developer, tech entrepreneur, and content creator passionate about building innovative solutions and sharing knowledge.',
+  description: 'Learn more about Emmanuel Ogugua, a full-stack developer and entrepreneur based in Enugu, Nigeria.',
 };
 
 export default function AboutPage() {
-  const stats = [
-    { value: '8+', label: 'Years Experience', icon: Calendar },
-    { value: '25+', label: 'Projects Completed', icon: Briefcase },
-    { value: '100%', label: 'Client Satisfaction', icon: Star },
-  ];
-
   const skills = [
     { name: 'JavaScript/TypeScript', level: 90, category: 'Frontend' },
     { name: 'React/Next.js', level: 90, category: 'Frontend' },
     { name: 'Node.js', level: 85, category: 'Backend' },
     { name: 'Python', level: 80, category: 'Backend' },
-    { name: 'Cloud Architecture', level: 75, category: 'DevOps' },
-    { name: 'DevOps', level: 70, category: 'DevOps' },
     { name: 'PostgreSQL/MongoDB', level: 80, category: 'Database' },
-    { name: 'System Design', level: 75, category: 'Database' },
-  ];
-
-  const achievements = [
-    {
-      icon: Award,
-      title: 'Top Developer',
-      description: 'Recognized as a leading developer in the Nigerian tech ecosystem',
-      year: '2024'
-    },
-    {
-      icon: TrendingUp,
-      title: 'Business Growth',
-      description: 'Helped scale multiple startups from concept to market leaders',
-      year: '2023'
-    },
-    {
-      icon: Globe,
-      title: 'Global Impact',
-      description: 'Worked with international clients across 15+ countries',
-      year: '2022'
-    }
   ];
 
   const values = [
@@ -67,7 +37,7 @@ export default function AboutPage() {
   const projects = [
     {
       title: 'Emmdra Empire',
-      description: 'Revolutionary e-commerce platform empowering Nigerian women in fashion and lifestyle',
+      description: 'Online shop and blog for fashion, beauty and lifestyle',
       tech: ['Next.js', 'Supabase', 'Stripe'],
       status: 'Live',
       liveUrl: 'https://emmdra-empire.vercel.app',
@@ -75,7 +45,7 @@ export default function AboutPage() {
     },
     {
       title: 'PoshPOULE Farms',
-      description: 'Revolutionizing agricultural e-commerce with organic products and comprehensive ERP systems',
+      description: 'Farm shop and pre-orders for eggs and farm produce',
       tech: ['Next.js', 'React', 'TypeScript', 'Supabase'],
       status: 'Live',
       liveUrl: 'https://poshpoule-farms.vercel.app',
@@ -83,31 +53,31 @@ export default function AboutPage() {
     },
     {
       title: 'Jepligom Ministry Portal',
-      description: 'Digital transformation platform for Jesus Power Liberation Gospel Global Ministry',
+      description: 'Website and member portal for Jesus Power Liberation Gospel Global Ministry',
       tech: ['React', 'TypeScript', 'Firebase'],
       status: 'Live',
-      liveUrl: 'https://jepligom-ministry.vercel.app',
+      liveUrl: 'https://jepligom-ministry-portal.vercel.app',
       blogSlug: 'jepligom-ministry-portal-digital-transformation'
     },
     {
       title: 'CEOTR Ltd ERP Suite',
-      description: 'Enterprise resource planning for construction, IT, consulting, and software companies',
+      description: 'Company website for CEOTR Ltd: construction, IT and consulting',
       tech: ['React', 'Vite', 'Node.js'],
       status: 'Live',
-      liveUrl: 'https://ceotr-erp.vercel.app',
+      liveUrl: 'https://ceotr-ltd-erp-suite.vercel.app',
       blogSlug: 'ceotr-ltd-erp-suite-business-transformation'
     },
     {
       title: 'Zereth Cakes Hub',
-      description: 'Modern bakery platform with custom ordering and recipe sharing community',
+      description: 'Cake shop with custom orders from local bakers',
       tech: ['React', 'TypeScript', 'Firebase'],
       status: 'Live',
-      liveUrl: 'https://zereth-cakes.vercel.app',
+      liveUrl: 'https://zereth-cakes-hub.vercel.app',
       blogSlug: 'zereth-cakes-hub-modern-bakery-platform'
     },
     {
       title: 'FinanceFlow Pro',
-      description: 'Professional investment management platform for modern investors',
+      description: 'Tool for tracking investments',
       tech: ['Next.js', 'PostgreSQL', 'Chart.js'],
       status: 'In Development',
       liveUrl: 'https://financeflow-pro.vercel.app',
@@ -142,7 +112,7 @@ export default function AboutPage() {
               Full-Stack Developer | Tech Entrepreneur | Faith-Driven Leader
             </p>
             <p className="mx-auto max-w-2xl text-lg text-indigo-200 mb-10">
-              Passionate about building innovative solutions that transform businesses and empower communities across Africa.
+              I build web apps and business tools for small businesses in Nigeria.
             </p>
             <div className="flex justify-center space-x-6">
               <a href="https://x.com/emmachuka" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/10 backdrop-blur-sm rounded-full text-indigo-100 hover:text-white hover:bg-white/20 transition-all duration-200" aria-label="X (formerly Twitter)">
@@ -193,37 +163,24 @@ export default function AboutPage() {
                 About Me
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
-                Passionate About Technology & Innovation
+                About Me
               </h2>
             </div>
 
             <div className="space-y-6 text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
               <p>
-                Hello! I&apos;m Emmanuel Ogugua, a passionate full-stack developer and tech entrepreneur based in Enugu, Nigeria.
-                With over 8 years of experience in the tech industry, I&apos;ve had the privilege of working on diverse projects that solve real-world problems and create lasting impact.
+                Hello, I&apos;m Emmanuel Ogugua, a full-stack developer and entrepreneur based in Enugu, Nigeria.
+                I build websites and web apps, mostly for small businesses, farms and community groups.
               </p>
               <p>
-                My journey in technology began with a curiosity about how things work, which evolved into a deep passion for building
-                innovative solutions. I believe that technology should not only solve problems but also empower communities and create opportunities.
+                I started out curious about how things work, and that turned into building software. I like making tools
+                that people around me can actually use.
               </p>
               <p>
-                As a faith-driven leader, I integrate spiritual principles with technological innovation, creating solutions that are not only
-                technically excellent but also ethically sound and community-focused.
+                My faith guides how I work: be honest with clients, finish what I start, and build things that help the community.
               </p>
             </div>
 
-            {/* Stats Cards */}
-            <div className="grid grid-cols-3 gap-6 mt-10">
-              {stats.map((stat, index) => (
-                <div key={index} className="group p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
-                  <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <stat.icon className="w-6 h-6 text-white" />
-                  </div>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-white mb-1">{stat.value}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">{stat.label}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -255,33 +212,24 @@ export default function AboutPage() {
         <div className="mb-24">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
-              Technical Expertise
+              Tools I Use
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              A comprehensive skill set built through years of hands-on experience and continuous learning
+              The languages and tools I work with most
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {['Frontend', 'Backend', 'DevOps', 'Database'].map((category) => (
+            {['Frontend', 'Backend', 'Database'].map((category) => (
               <div key={category} className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
                   <Code className="w-5 h-5 mr-2 text-blue-600" />
-                  {category} Development
+                  {category}
                 </h3>
                 <div className="space-y-6">
                   {skills.filter(skill => skill.category === category).map((skill, index) => (
                     <div key={index}>
-                      <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700 dark:text-gray-300">{skill.name}</span>
-                        <span className="text-sm text-gray-500 dark:text-gray-400">{skill.level}%</span>
-                      </div>
-                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
-                        <div
-                          className="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-1000 ease-out"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
+                      <span className="font-medium text-gray-700 dark:text-gray-300">{skill.name}</span>
                     </div>
                   ))}
                 </div>
@@ -297,7 +245,7 @@ export default function AboutPage() {
               Featured Projects
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Some of my recent work that showcases the intersection of technology, business, and community impact
+              Some of my recent work
             </p>
           </div>
 
@@ -345,41 +293,6 @@ export default function AboutPage() {
           </div>
         </div>
 
-        {/* Achievements Timeline */}
-        <div className="mb-24">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
-              Key Achievements
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              Milestones that mark my journey in technology and entrepreneurship
-            </p>
-          </div>
-
-          <div className="relative">
-            <div className="absolute left-1/2 transform -translate-x-px h-full w-0.5 bg-gradient-to-b from-blue-500 to-purple-600"></div>
-            <div className="space-y-12">
-              {achievements.map((achievement, index) => (
-                <div key={index} className={`relative flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
-                  <div className={`w-full max-w-lg ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
-                    <div className={`p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
-                      <div className={`inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl mb-4 ${index % 2 === 0 ? 'float-right ml-4' : 'float-left mr-4'}`}>
-                        <achievement.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div className={index % 2 === 0 ? 'text-right' : 'text-left'}>
-                        <div className="text-sm font-semibold text-blue-600 dark:text-blue-400 mb-1">{achievement.year}</div>
-                        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">{achievement.title}</h3>
-                        <p className="text-gray-600 dark:text-gray-300 text-sm">{achievement.description}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-white dark:border-gray-800"></div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
         {/* Connect Section */}
         <div className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-3xl p-12">
           <div className="text-center mb-12">
@@ -387,7 +300,7 @@ export default function AboutPage() {
               Let&apos;s Connect
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-              I&apos;m always open to discussing new opportunities, collaborations, or just having a conversation about technology and faith.
+              I am happy to talk about projects, collaborations, or technology and faith.
             </p>
           </div>
 
@@ -398,7 +311,7 @@ export default function AboutPage() {
               </div>
               <h3 className="font-semibold text-gray-900 dark:text-white mb-2">X (Twitter)</h3>
               <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">@emmachuka</p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">Follow for daily insights</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Follow me on X</p>
             </a>
 
             <a href="https://github.com/e-ogugua" target="_blank" rel="noopener noreferrer" className="group p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">

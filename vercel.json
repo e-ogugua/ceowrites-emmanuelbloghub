@@ -1,8 +1,9 @@
 {
   "redirects": [
     {
-      "source": "/sitemap.xml",
-      "destination": "/api/sitemap"
+      "source": "/media-kit",
+      "destination": "/contact",
+      "permanent": false
     }
   ],
   "headers": [

@@ -199,7 +199,7 @@ export default function ContactPage() {
                       required
                       disabled={status === 'submitting'}
                       className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-200"
-                      placeholder="John Doe"
+                      placeholder="Chinedu Okafor"
                     />
                   </div>
 
@@ -215,7 +215,7 @@ export default function ContactPage() {
                       required
                       disabled={status === 'submitting'}
                       className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-200"
-                      placeholder="you@example.com"
+                      placeholder="chinedu.okafor@gmail.com"
                     />
                   </div>
                 </div>
@@ -322,7 +322,7 @@ export default function ContactPage() {
                     <p className="text-gray-600 dark:text-gray-300 mb-2">emmachuka@gmail.com</p>
                     <a
                       href="mailto:emmachuka@gmail.com"
-                      className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 font-medium transition-colors"
+                      className="inline-flex items-center py-3 -my-3 text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 font-medium transition-colors"
                     >
                       Send email →
                     </a>
@@ -338,7 +338,7 @@ export default function ContactPage() {
                     <p className="text-gray-600 dark:text-gray-300 mb-2">+234 806 450 8595</p>
                     <a
                       href="tel:+2348064508595"
-                      className="inline-flex items-center text-green-600 dark:text-green-400 hover:text-green-500 dark:hover:text-green-300 font-medium transition-colors"
+                      className="inline-flex items-center py-3 -my-3 text-green-600 dark:text-green-400 hover:text-green-500 dark:hover:text-green-300 font-medium transition-colors"
                     >
                       Call now →
                     </a>
@@ -356,7 +356,7 @@ export default function ContactPage() {
                       href="https://www.google.com/maps/place/Enugu"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center text-purple-600 dark:text-purple-400 hover:text-purple-500 dark:hover:text-purple-300 font-medium transition-colors"
+                      className="inline-flex items-center py-3 -my-3 text-purple-600 dark:text-purple-400 hover:text-purple-500 dark:hover:text-purple-300 font-medium transition-colors"
                     >
                       View map →
                     </a>
@@ -439,7 +439,7 @@ export default function ContactPage() {
             {/* Quick Services Overview */}
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                Services & Pricing
+                Services
               </h3>
 
               <div className="space-y-6">
@@ -449,7 +449,7 @@ export default function ContactPage() {
                     Custom websites and web applications built with modern technologies
                   </p>
                   <div className="text-sm text-blue-600 dark:text-blue-400 font-medium">
-                    Starting at $2,500 • 2-6 weeks delivery
+                    Message me for a quote
                   </div>
                 </div>
 
@@ -459,7 +459,7 @@ export default function ContactPage() {
                     Strategic business consulting and digital transformation guidance
                   </p>
                   <div className="text-sm text-green-600 dark:text-green-400 font-medium">
-                    Starting at $150/hour • Custom packages available
+                    Message me for a quote
                   </div>
                 </div>
 
@@ -469,77 +469,10 @@ export default function ContactPage() {
                     Keynote speeches and workshops on business strategy and technology
                   </p>
                   <div className="text-sm text-purple-600 dark:text-purple-400 font-medium">
-                    Starting at $2,500 • Virtual & In-person available
+                    Message me for a quote
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Business Opportunities */}
-          <div className="bg-gradient-to-br from-gray-50 to-slate-50 dark:from-gray-900/50 dark:to-slate-900/50 rounded-3xl p-8 lg:p-12">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
-                Business Opportunities
-              </h2>
-              <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-                Interested in partnerships, advertising, or collaboration opportunities?
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {/* Newsletter & Content */}
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-400 rounded-xl flex items-center justify-center mb-4">
-                  <Mail className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Newsletter Sponsorship</h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm mb-3">
-                  Reach 10,000+ business professionals weekly
-                </p>
-                <div className="text-sm text-green-600 dark:text-green-400 font-medium">
-                  Starting at $500/week
-                </div>
-              </div>
-
-              {/* Advertising */}
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl flex items-center justify-center mb-4">
-                  <Users className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Banner Advertising</h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm mb-3">
-                  Display ads across all pages
-                </p>
-                <div className="text-sm text-purple-600 dark:text-purple-400 font-medium">
-                  Starting at $300/month
-                </div>
-              </div>
-
-              {/* Partnerships */}
-              <div className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg">
-                <div className="w-12 h-12 bg-gradient-to-br from-indigo-400 to-blue-400 rounded-xl flex items-center justify-center mb-4">
-                  <Lightbulb className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">Strategic Partnerships</h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm mb-3">
-                  Joint ventures and co-marketing
-                </p>
-                <div className="text-sm text-indigo-600 dark:text-indigo-400 font-medium">
-                  Revenue sharing available
-                </div>
-              </div>
-            </div>
-
-            <div className="text-center mt-12">
-              <a
-                href="/media-kit"
-                className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 hover:scale-105"
-              >
-                <Users className="h-5 w-5 mr-2" />
-                View Complete Media Kit
-                <ArrowRight className="h-5 w-5 ml-2" />
-              </a>
             </div>
           </div>
         </div>
