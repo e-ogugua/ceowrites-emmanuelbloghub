@@ -1,4 +1,5 @@
 import { getAllPosts } from '@/lib/api';
+import { postPath, SITE_ORIGIN } from '@/lib/editorial-routing';
 
 export async function GET() {
   const posts = await getAllPosts();
@@ -7,26 +8,22 @@ export async function GET() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Static pages -->
   <url>
-    <loc>https://ceowrites.com/</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <loc>${SITE_ORIGIN}/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ceowrites.com/blog</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <loc>${SITE_ORIGIN}/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ceowrites.com/about</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <loc>${SITE_ORIGIN}/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ceowrites.com/contact</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <loc>${SITE_ORIGIN}/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -34,7 +31,7 @@ export async function GET() {
   <!-- Dynamic blog posts -->
   ${posts.map(post => `
   <url>
-    <loc>https://ceowrites.com/blog/${post.slug}</loc>
+    <loc>${SITE_ORIGIN}${postPath(post.slug)}</loc>
     <lastmod>${post.date}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

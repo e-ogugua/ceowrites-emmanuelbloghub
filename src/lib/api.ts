@@ -10,7 +10,7 @@ interface RawBlogPost extends Omit<BlogPost, 'categories'> {
 const blogPostsData: BlogPost[] = (blogPostsDataRaw as unknown as RawBlogPost[]).map(post => ({
   ...post,
   categories: post.categories.filter((cat): cat is Category =>
-    ['Business', 'Faith', 'Technology', 'Personal Growth', 'General'].includes(cat)
+    ['Business', 'Faith', 'Technology', 'Personal Growth', 'Leadership', 'General'].includes(cat)
   ) as Category[]
 }));
 

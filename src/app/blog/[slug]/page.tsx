@@ -6,6 +6,7 @@ import { Calendar, Clock, ArrowLeft, User, Twitter, Linkedin, Facebook } from 'l
 import { getPostBySlug, getRelatedPosts } from '@/lib/api';
 import { authorImage, postImages, defaultImage } from '@/lib/post-images';
 import dynamic from 'next/dynamic';
+import { postPath, SITE_ORIGIN } from '@/lib/editorial-routing';
 
 // Lazy load BlogPostContent to reduce initial bundle cost
 const BlogPostContent = dynamic(() => import('@/components/blog/BlogPostContent'), {
@@ -22,13 +23,18 @@ const RelatedPosts = dynamic(() => import('@/components/blog/RelatedPosts'), {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) return { title: 'Post Not Found' };
+  if (!post) return { title: 'Post Not Found', robots: { index: false, follow: false } };
+  const canonical = postPath(post.slug);
   return {
-    title: `${post.title} | CEO Writes`,
+    title: post.title,
     description: post.excerpt,
+    alternates: { canonical },
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      type: 'article',
+      url: canonical,
+      siteName: 'CEO Writes',
       images: [
         {
           url: postImages[post.slug]?.image || defaultImage.image,
@@ -58,7 +64,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     month: 'long',
     day: 'numeric',
   });
-  const shareUrl = `https://ceowrites-emmanuel-blog-hub.vercel.app/blog/${post.slug}`;
+  const shareUrl = `${SITE_ORIGIN}${postPath(post.slug)}`;
   const shareTitle = post.title;
 
   const structuredData = {
@@ -69,27 +75,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     "author": {
       "@type": "Person",
       "name": "Emmanuel Ogugua",
-      "url": "https://ceowrites-emmanuel-blog-hub.vercel.app/about"
+      "url": `${SITE_ORIGIN}/about`
     },
     "publisher": {
       "@type": "Organization",
       "name": "CEO Writes",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://ceowrites-emmanuel-blog-hub.vercel.app/logo.svg"
+        "url": `${SITE_ORIGIN}/logo.svg`
       }
     },
     "datePublished": post.date,
     "dateModified": post.date,
     "image": postImages[post.slug]?.image || defaultImage.image,
-    "url": `https://ceowrites-emmanuel-blog-hub.vercel.app/blog/${post.slug}`,
+    "url": shareUrl,
     "keywords": post.categories.join(", "),
     "articleSection": post.categories[0],
     "wordCount": post.content.split(' ').length,
     "timeRequired": `PT${post.readingTime.replace(' min read', '')}M`,
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://ceowrites-emmanuel-blog-hub.vercel.app/blog/${post.slug}`
+      "@id": shareUrl
     }
   };
 

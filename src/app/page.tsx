@@ -1,13 +1,20 @@
 import Link from 'next/link';
 import { ArrowRight, PenSquare, Users, Lightbulb, TrendingUp, Star, DollarSign, Briefcase, Headphones, BookOpen } from 'lucide-react';
-import { getFeaturedPosts } from '@/lib/api';
+import { getAllPosts, getFeaturedPosts } from '@/lib/api';
+import { editorialMetadata } from '@/lib/editorial-routing';
 import { NewsletterForm } from '@/components/ui/NewsletterForm';
 import { FeaturedPostCard } from '@/components/blog/FeaturedPostCard';
 
 // Developed by CEO – Chukwuka Emmanuel Ogugua for EmmanuelOS
 
+export const metadata = editorialMetadata(
+  'Business, Technology and Leadership Essays | CEO Writes',
+  'CEO Writes is Emmanuel Ogugua’s collection of essays about entrepreneurship, technology, faith, leadership and personal growth.',
+  '/',
+);
+
 export default async function Home() {
-  const featuredPosts = await getFeaturedPosts(9);
+  const [featuredPosts, allPosts] = await Promise.all([getFeaturedPosts(9), getAllPosts()]);
 
   return (
     <div className="container mx-auto px-4 py-8 mt-16">
@@ -163,14 +170,16 @@ export default async function Home() {
 
               <div className="grid grid-cols-2 gap-6">
                 {[
-                  { name: 'Business Strategy', count: 45, color: 'from-blue-500 to-purple-600' },
-                  { name: 'Technology', count: 38, color: 'from-green-500 to-teal-600' },
-                  { name: 'Leadership', count: 32, color: 'from-orange-500 to-red-600' },
-                  { name: 'Personal Growth', count: 28, color: 'from-pink-500 to-rose-600' }
-                ].map((category, index) => (
+                  { name: 'Business Strategy', filter: 'Business', color: 'from-blue-500 to-purple-600' },
+                  { name: 'Technology', filter: 'Technology', color: 'from-green-500 to-teal-600' },
+                  { name: 'Leadership', filter: 'Leadership', color: 'from-orange-500 to-red-600' },
+                  { name: 'Personal Growth', filter: 'Personal Growth', color: 'from-pink-500 to-rose-600' }
+                ].map((category, index) => {
+                  const count = allPosts.filter(post => post.categories.some(value => value === category.filter)).length;
+                  return (
                   <Link
                     key={index}
-                    href={`/blog?category=${encodeURIComponent(category.name)}`}
+                    href={`/blog?category=${encodeURIComponent(category.filter)}`}
                     className="group bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 p-6"
                   >
                     <div className={`w-12 h-12 bg-gradient-to-br ${category.color} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
@@ -180,10 +189,11 @@ export default async function Home() {
                       {category.name}
                     </h3>
                     <p className="text-sm text-gray-600 dark:text-gray-300">
-                      {category.count} articles
+                      {count} {count === 1 ? 'article' : 'articles'}
                     </p>
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
