@@ -1,5 +1,26 @@
 [
   {
+    "slug": "how-to-track-egg-sales-and-unpaid-orders",
+    "title": "How to track egg sales and unpaid orders",
+    "excerpt": "Track egg sales separately from cash collected. A worked example shows how to record partial payments and keep unpaid orders visible.",
+    "content": "When a buyer collects eggs on credit, a sale and a cash receipt happen on different days. Track them separately so you know both how much money came in and what buyers still owe.\n\n1. **Record eggs sold.** On the order date, note the quantity and agreed price. Multiply them to calculate what the customer owes in total.\n2. **Record only the money received.** Write down the amount and the date it came in. A promise to pay is not a cash receipt.\n3. **Keep the balance visible.** Subtract payments received for that order from its total. When the final payment comes in later, record that receipt against the original order. Don’t count another sale.\n\n**Worked example:** 30 eggs at ₦200 each makes a ₦6,000 sale. The buyer pays ₦4,800 on pickup. Record ₦4,800 as received and ₦1,200 as still due. If they pay that balance tomorrow, record a ₦1,200 receipt tomorrow; the original sale stays ₦6,000. These are example prices, not market rates.\n\nA notebook is enough to start. Use a daily log for sales and receipts, and a short list of unpaid orders. Check the unpaid list at the end of each week. Keep customer records private.\n\nIf you’d rather use a spreadsheet for day-to-day farm records, the [PoshPOULE Flock & Cash Tracker](https://selar.com/p7997e286r) puts flock, sales and expenses in one workbook. Preview it before buying. Use your own log or order reference for unpaid balances; no automatic credit tracking is claimed.",
+    "categories": [
+      "Business"
+    ],
+    "date": "2026-12-11",
+    "readingTime": "2 min read",
+    "image": "/optimized/african-tech..png",
+    "alt": "African tech innovation concept",
+    "author": "Emmanuel Ogugua",
+    "tags": [
+      "Egg sales",
+      "Unpaid orders",
+      "Farm record-keeping",
+      "PoshPOULE"
+    ],
+    "featured": false
+  },
+  {
     "slug": "emmdra-empire-lifestyle-platform-launch",
     "title": "Emmdra Empire & Lifestyle: Nigerian Fashion E-commerce Platform",
     "excerpt": "Emmdra Empire platform development for Nigerian fashion e-commerce, providing digital marketplace for women entrepreneurs with Next.js and Supabase.",
