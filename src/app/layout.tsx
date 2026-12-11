@@ -6,6 +6,7 @@ import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { cn } from '@/lib/utils';
+import { SITE_ORIGIN } from '@/lib/editorial-routing';
 
 // Developed by CEO – Chukwuka Emmanuel Ogugua for EmmanuelOS
 
@@ -38,16 +39,15 @@ export const metadata: Metadata = {
   authors: [
     { 
       name: 'Emmanuel Ogugua',
-      url: 'https://ceowrites.com',
+      url: `${SITE_ORIGIN}/about`,
     },
   ],
   creator: 'Emmanuel Ogugua',
   publisher: 'Emmanuel Ogugua',
-  metadataBase: new URL('https://ceowrites.com'),
+  metadataBase: new URL(SITE_ORIGIN),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://ceowrites.com',
     siteName: 'CEO Writes',
     title: 'CEO Writes - Emmanuel Blog Hub',
     description: 'Thoughts and insights on business, technology, faith, and personal growth',

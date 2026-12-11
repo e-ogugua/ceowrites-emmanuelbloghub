@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://ceowrites.com/sitemap.xml
+Sitemap: https://ceowrites-emmanuel-blog-hub.vercel.app/sitemap.xml
 
 # Disallow common sensitive paths
 Disallow: /api/

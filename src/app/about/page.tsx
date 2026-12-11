@@ -2,10 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Mail, Twitter, Github, Linkedin, Code, Lightbulb, Users, Heart } from 'lucide-react';
 
-export const metadata = {
-  title: 'About Emmanuel Ogugua | Full-Stack Developer & Tech Leader',
-  description: 'Learn more about Emmanuel Ogugua, a full-stack developer and entrepreneur based in Enugu, Nigeria.',
-};
+import { editorialMetadata } from '@/lib/editorial-routing';
+
+export const metadata = editorialMetadata(
+  'About Emmanuel Ogugua',
+  'Meet Emmanuel Ogugua and explore his projects in technology, entrepreneurship, farm operations and publishing.',
+  '/about',
+);
 
 export default function AboutPage() {
   const skills = [

@@ -1,51 +1,30 @@
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { getAllPosts, getAllCategories } from '@/lib/api';
-import { Metadata } from 'next';
+import { blogView, editorialMetadata, type Query } from '@/lib/editorial-routing';
 import { BlogPostCard } from '@/components/blog/BlogPostCard';
 
 // Developed by CEO – Chukwuka Emmanuel Ogugua for EmmanuelOS
 
-export const metadata: Metadata = {
-  title: 'Blog | CEO Writes',
-  description: 'Thoughts and insights on business, technology, faith, and personal growth',
-};
+async function archive(query: Query) {
+  const posts = await getAllPosts();
+  const categories = getAllCategories();
+  return { categories, ...blogView(posts, categories, query) };
+}
 
-const POSTS_PER_PAGE = 9; // Limit posts per page for performance
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Query> }) {
+  const { canonical, page } = await archive(await searchParams ?? {});
+  return editorialMetadata(
+    canonical === '/blog' ? 'Articles' : `Articles, Page ${page}`,
+    canonical === '/blog'
+      ? 'Browse or search CEO Writes articles on business, technology, faith, leadership and personal growth.'
+      : `Explore page ${page} of CEO Writes articles on business, technology, faith and leadership.`,
+    canonical,
+  );
+}
 
-export default async function BlogPage({
-  searchParams,
-}: {
-  searchParams: { [key: string]: string | string[] | undefined };
-}) {
-  const allPosts = await getAllPosts();
-  const categories = await getAllCategories();
-
-  // Get search and filter params
-  const searchQuery = searchParams.q as string || '';
-  const categoryFilter = searchParams.category as string || '';
-  const page = parseInt(searchParams.page as string || '1');
-
-  // Filter posts based on search query and category
-  const filteredPosts = allPosts.filter(post => {
-    const matchesSearch = searchQuery
-      ? post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.content.toLowerCase().includes(searchQuery.toLowerCase())
-      : true;
-
-    const matchesCategory = categoryFilter
-      ? post.categories.some(cat => cat === categoryFilter)
-      : true;
-
-    return matchesSearch && matchesCategory;
-  });
-
-  // Pagination logic
-  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
-  const startIndex = (page - 1) * POSTS_PER_PAGE;
-  const endIndex = startIndex + POSTS_PER_PAGE;
-  const paginatedPosts = filteredPosts.slice(startIndex, endIndex);
+export default async function BlogPage({ searchParams }: { searchParams: Promise<Query> }) {
+  const { categories, searchQuery, categoryFilter, page, totalPages, paginatedPosts } = await archive(await searchParams ?? {});
 
   return (
     <div className="container mx-auto px-4 py-8 mt-16">
@@ -59,15 +38,17 @@ export default async function BlogPage({
       
       {/* Search and Filter */}
       <div className="mb-12">
-        <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-end mb-8">
+        <form action="/blog" method="get" className="flex flex-col md:flex-row gap-4 items-stretch md:items-end mb-8">
           <div className="relative w-full md:w-1/2">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Search className="h-5 w-5 text-gray-400" />
             </div>
+            <label htmlFor="q" className="sr-only">Search articles</label>
             <input
-              type="text"
-              name="search"
-              id="search"
+              type="search"
+              name="q"
+              id="q"
+              maxLength={120}
               className="block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-800 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
               placeholder="Search articles..."
               defaultValue={searchQuery}
@@ -92,8 +73,11 @@ export default async function BlogPage({
               ))}
             </select>
           </div>
-        </div>
-        
+          <button type="submit" className="min-h-11 rounded-md bg-blue-600 px-5 py-2 font-semibold text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+            Apply filters
+          </button>
+        </form>
+
         {/* Active filters */}
         {(searchQuery || categoryFilter) && (
           <div className="flex items-center flex-wrap gap-2 mb-6">
