@@ -1,43 +1,28 @@
 'use client';
 
-import { TrendingUp, Users, Eye, DollarSign, Calendar, Mail, Phone, MapPin } from 'lucide-react';
+import { TrendingUp, Users, Calendar, Mail, Phone, MapPin } from 'lucide-react';
 
 export default function MediaKitPage() {
-  const stats = [
-    { icon: Users, label: 'Monthly Visitors', value: '50,000+', color: 'text-blue-600' },
-    { icon: Eye, label: 'Newsletter Subscribers', value: '10,000+', color: 'text-green-600' },
-    { icon: TrendingUp, label: 'Social Followers', value: '15,000+', color: 'text-purple-600' },
-    { icon: DollarSign, label: 'Avg. Session Time', value: '4:30 min', color: 'text-orange-600' },
-  ];
-
   const opportunities = [
     {
       title: 'Newsletter Sponsorship',
-      description: 'Weekly newsletter reaching business professionals',
-      pricing: '$500/week',
-      reach: '10,000+ subscribers',
-      engagement: '45% open rate'
+      description: 'Enquire about future newsletter sponsorships',
+      pricing: '$500/week'
     },
     {
       title: 'Sponsored Content',
-      description: 'Featured articles with backlinks and promotion',
-      pricing: '$800/post',
-      reach: '50,000+ readers',
-      engagement: 'High-quality business audience'
+      description: 'Disclosed sponsored articles for relevant products and services',
+      pricing: '$800/post'
     },
     {
       title: 'Banner Advertising',
-      description: 'Display ads across all pages and content',
-      pricing: '$300/month',
-      reach: '100,000+ impressions',
-      engagement: 'Strategic placement'
+      description: 'Enquire about available display placements',
+      pricing: '$300/month'
     },
     {
       title: 'Speaking Engagements',
       description: 'Keynote speeches and workshops',
-      pricing: '$2,500+',
-      reach: 'Live audiences',
-      engagement: 'Expert positioning'
+      pricing: '$2,500+'
     }
   ];
 
@@ -64,22 +49,11 @@ export default function MediaKitPage() {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Stats Section */}
-        <section className="mb-20">
-          <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
-            Audience Reach & Engagement
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 text-center">
-                <div className={`inline-flex items-center justify-center w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-full mb-4`}>
-                  <stat.icon className={`h-8 w-8 ${stat.color}`} />
-                </div>
-                <div className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{stat.value}</div>
-                <div className="text-gray-600 dark:text-gray-300">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+        <section className="mb-20 rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-800">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900 dark:text-white">Who we write for</h2>
+          <p className="text-gray-600 dark:text-gray-300">
+            CEO Writes publishes practical articles on technology, business operations and entrepreneurship for small business owners and independent professionals. Ask us for current audience data before booking a placement.
+          </p>
         </section>
 
         {/* Advertising Opportunities */}
@@ -100,14 +74,6 @@ export default function MediaKitPage() {
                   <div className="flex justify-between items-center">
                     <span className="text-gray-600 dark:text-gray-400">Pricing:</span>
                     <span className="font-semibold text-green-600">{opportunity.pricing}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-600 dark:text-gray-400">Reach:</span>
-                    <span className="font-semibold text-blue-600">{opportunity.reach}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-600 dark:text-gray-400">Engagement:</span>
-                    <span className="font-semibold text-purple-600">{opportunity.engagement}</span>
                   </div>
                 </div>
                 <button onClick={() => window.location.href = '/contact?inquiry=advertising'} className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200">
@@ -139,7 +105,7 @@ export default function MediaKitPage() {
                 <p className="text-gray-600 dark:text-gray-300 mb-4">
                   Promote relevant tools and services to our engaged audience
                 </p>
-                <div className="text-sm font-semibold text-indigo-600">20-30% Commission</div>
+                <div className="text-sm font-semibold text-indigo-600">Commission terms by agreement</div>
               </div>
 
               <div className="text-center">
