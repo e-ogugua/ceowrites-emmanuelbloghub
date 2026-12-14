@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import { ArrowRight, PenSquare, Users, Lightbulb, TrendingUp, Star, DollarSign, Briefcase, Headphones, BookOpen } from 'lucide-react';
 import { getAllPosts, getFeaturedPosts } from '@/lib/api';
-import { editorialMetadata } from '@/lib/editorial-routing';
+import { editorialMetadata, SITE_ORIGIN } from '@/lib/editorial-routing';
 import { NewsletterForm } from '@/components/ui/NewsletterForm';
 import { FeaturedPostCard } from '@/components/blog/FeaturedPostCard';
 
 // Developed by CEO – Chukwuka Emmanuel Ogugua for EmmanuelOS
 
 export const metadata = editorialMetadata(
-  'Business, Technology and Leadership Essays | CEO Writes',
+  'CEO Writes by Emmanuel Ogugua | Business & Technology',
   'CEO Writes is Emmanuel Ogugua’s collection of essays about entrepreneurship, technology, faith, leadership and personal growth.',
   '/',
 );
@@ -18,6 +18,7 @@ export default async function Home() {
 
   return (
     <div className="container mx-auto px-4 py-8 mt-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'CEO Writes', url: SITE_ORIGIN + '/' }) }} />
       {/* Hero Section */}
       <section className="relative text-center py-20 md:py-32 overflow-hidden">
         {/* Background gradient */}
@@ -33,8 +34,8 @@ export default async function Home() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 dark:from-white dark:via-blue-200 dark:to-purple-200 bg-clip-text text-transparent leading-tight">
-            Insights That Drive
-            <span className="block">Success</span>
+            CEO Writes
+            <span className="block">by Emmanuel Ogugua</span>
           </h1>
 
           <p className="text-lg sm:text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed">
