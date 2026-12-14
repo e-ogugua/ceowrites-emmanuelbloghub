@@ -115,6 +115,9 @@ export default function RootLayout({
         'dark:selection:bg-primary/20',
       )}
     >
+      <head>
+        <meta name="impact-site-verification" {...{ value: '8da218b2-9f11-4952-8af2-0ad231dc098d' }} />
+      </head>
       <body className={cn(
         'min-h-screen',
         'flex',
