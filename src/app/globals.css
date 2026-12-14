@@ -191,3 +191,6 @@
 .prose blockquote {
   @apply border-l-4 border-gray-200 dark:border-gray-700 pl-4 italic text-gray-600 dark:text-gray-400 my-6;
 }
+
+/* Self-host Inter so site builds do not depend on a font fetch. */
+:root { --font-sans: 'Inter Variable', Inter, Arial, sans-serif; }
