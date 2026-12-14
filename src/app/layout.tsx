@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   creator: 'Emmanuel Ogugua',
   publisher: 'Emmanuel Ogugua',
   metadataBase: new URL(SITE_ORIGIN),
-  other: { 'google-adsense-account': 'ca-pub-8263539769782096' },
+  other: { 'google-adsense-account': 'ca-pub-8263539769782096', 'google-site-verification': 'uWpVAVIC86Jt_Y-HhVpjxyZPlhp7yM28Tf-i4RNDcHY' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
