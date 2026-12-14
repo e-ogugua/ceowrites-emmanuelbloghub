@@ -1,7 +1,7 @@
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import '@fontsource-variable/inter';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -9,13 +9,6 @@ import { cn } from '@/lib/utils';
 import { SITE_ORIGIN } from '@/lib/editorial-routing';
 
 // Developed by CEO – Chukwuka Emmanuel Ogugua for EmmanuelOS
-
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-sans',
-  adjustFontFallback: false,
-});
 
 export const metadata: Metadata = {
   title: {
@@ -45,6 +38,7 @@ export const metadata: Metadata = {
   creator: 'Emmanuel Ogugua',
   publisher: 'Emmanuel Ogugua',
   metadataBase: new URL(SITE_ORIGIN),
+  other: { 'google-adsense-account': 'ca-pub-8263539769782096' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -112,7 +106,6 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         'scroll-smooth',
-        inter.variable,
         'antialiased',
         'min-h-screen',
         'bg-background',
