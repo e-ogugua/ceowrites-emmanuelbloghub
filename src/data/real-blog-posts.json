@@ -274,5 +274,27 @@
     "alt": "Christian entrepreneur reading Bible while working on business plans",
     "author": "Emmanuel Ogugua",
     "tags": ["Faith", "Entrepreneurship", "Business Ethics", "Christian Leadership", "Personal Growth"]
+  },
+  {
+    "slug": "how-to-take-orders-on-whatsapp-business",
+    "title": "How to Take Orders on WhatsApp Business Without Losing Track",
+    "excerpt": "A simple WhatsApp order process for home bakers, caterers and small sellers, with example messages and a copyable order sheet.",
+    "content": "When a customer messages “How much?” it’s tempting to send a price and move on. But you still don’t know when they need it, how many they want, or whether you’re delivering. One clear quote can save you a long thread and prevent you from preparing an order nobody confirmed.\n\n## 1. Start with three details\n\nAsk what they want, how many they need, and their deadline. For delivery, ask the area first so you can calculate the fee. You can collect the exact address once it’s needed.\n\n> Hi! Which item would you like, how many, and for what date? Is it pickup or delivery? If delivery, which area?\n\n## 2. Put the total and next step in one message\n\nHere’s a fictional catering example: two snack trays at ₦8,000 each plus ₦2,000 delivery.\n\n> Two snack trays: ₦16,000. Delivery: ₦2,000. Total: ₦18,000. Delivery is available Saturday from 1–2 p.m. I can hold that slot until Friday at 5 p.m. Would you like me to reserve it?\n\nChange the amounts and timing to match your actual availability. Don’t invent a cutoff to rush people.\n\n## 3. Separate “quoted” from “confirmed”\n\nSomebody saying “I’ll pay soon” isn’t proof of payment. Mark the conversation **Quoted** or **Held**. If your written terms require a deposit or full payment, check your payment provider or account before changing the status. Then send an order reference, the items, amount verified, balance if any, and the agreed time. Do not use a screenshot as your only proof.\n\n## 4. Make the order sheet your end-of-day list\n\nStart with one row per order. Copy these headings into a spreadsheet or notebook:\n\n**Reference | Items and quantity | Total | Amount verified | Balance | Fulfilment date | Status**\n\nIn the sample, once the full ₦18,000 is independently verified, the balance is ₦0 and the order moves to **Confirmed**. If only ₦8,000 is verified, the balance is ₦10,000. Reserve or confirm according to the terms you already gave the customer. Separate a confirmed order from a completed one so you can see what still needs to go out. Keep customer details private.\n\n## Try it on your next real enquiry\n\nSend one useful quote with the total, next step and time window. Then see whether the customer can confirm without asking for information you’ve already given.",
+    "categories": [
+      "Business",
+      "Technology"
+    ],
+    "date": "2026-12-15",
+    "readingTime": "3 min read",
+    "image": "/optimized/mobile-first.png",
+    "alt": "Mobile-first technology illustration",
+    "author": "Emmanuel Ogugua",
+    "tags": [
+      "WhatsApp Business",
+      "Order Management",
+      "Small Business",
+      "Customer Service"
+    ],
+    "featured": false
   }
 ]
