@@ -1,6 +1,14 @@
 // This file maps blog posts to their corresponding optimized images
 
 export const postImages: Record<string, { image: string; alt: string }> = {
+  'digital-habits-for-2027': {
+    image: '/optimized/mobile-first.png',
+    alt: 'Illustration of people using mobile technology'
+  },
+  'poultry-farm-record-keeping-egg-sales': {
+    image: '/optimized/from-farm-to-cloud.png',
+    alt: 'Illustration of technology used in farm operations'
+  },
   // Recent project-based blog posts (March 2025 - October 2025)
   'emmdra-empire-lifestyle-platform-launch': {
     image: '/optimized/EmmdraScreenshot2.png',
